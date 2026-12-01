@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Communication | أكاديمية اتصالاتي — أتقِن هندسة الاتصالات</title>
+<meta name="description" content="أول أكاديمية متخصصة في الشرق الأوسط لتدريب مهندسي الاتصالات العرب — 5G، الألياف الضوئية، CCNA، الشبكات اللاسلكية والذكاء الاصطناعي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n950:#050817; --n900:#0a1029; --n850:#0e1638; --n800:#131d4a; --n700:#1c2a66;
+  --gold:#EBCA7D; --gold2:#F1D89D; --cyan:#00A0D6; --cyan2:#4fd3ff; --red:#CD4D59;
+  --ink:#eef1fb; --mute:#9aa5cc; --line:rgba(235,202,125,.14);
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.08);
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--n950);color:var(--ink);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.en{font-family:"Space Grotesk",Cairo,sans-serif;letter-spacing:-.01em}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+::selection{background:var(--gold);color:var(--n950)}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:999;background:var(--n950);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld svg{width:110px;height:110px}
+.ld .arc{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.1s var(--ease) forwards}
+.ld .a2{animation-delay:.18s}.ld .a3{animation-delay:.36s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ld-t{font-family:"Space Grotesk";letter-spacing:.42em;font-size:13px;color:var(--mute);opacity:0;animation:fade .6s .7s forwards}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- cursor glow ---------- */
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(0,160,214,.13),transparent 62%);transform:translate(-50%,-50%);transition:opacity .4s;mix-blend-mode:screen}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:16px;inset-inline:0;z-index:50;transition:top .4s var(--ease)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 14px 12px 22px;border-radius:999px;
+  background:rgba(10,16,41,.55);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:"Space Grotesk";font-weight:700;font-size:15px;letter-spacing:.14em;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--gold);font-weight:600}
+.links{display:flex;gap:4px}
+.links a{padding:8px 16px;border-radius:999px;font-size:15px;color:var(--mute);font-weight:600;transition:.3s}
+.links a:hover{color:var(--ink);background:var(--glass2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:0;font-family:inherit;transition:transform .35s var(--ease),box-shadow .35s;position:relative;will-change:transform}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,#d9ad52);color:var(--n950);box-shadow:0 8px 30px rgba(235,202,125,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-gold:hover{box-shadow:0 14px 44px rgba(235,202,125,.5)}
+.btn-ghost{background:var(--glass);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+.btn-ghost:hover{background:var(--glass2)}
+.btn svg{width:18px;height:18px}
+.burger{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 0 90px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 80% 30%,rgba(28,42,102,.9),transparent 70%),
+  radial-gradient(40% 40% at 10% 80%,rgba(0,160,214,.14),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(transparent,var(--n950));pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;color:var(--gold2);font-weight:600}
+.chip .dot{width:26px;height:26px;border-radius:50%;background:rgba(235,202,125,.15);display:grid;place-items:center}
+.chip .dot i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(235,202,125,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(235,202,125,0)}100%{box-shadow:0 0 0 0 rgba(235,202,125,0)}}
+h1{font-size:clamp(40px,5.6vw,80px);line-height:1.18;font-weight:900;margin:26px 0 22px;letter-spacing:-.01em}
+h1 .hl{position:relative;background:linear-gradient(100deg,var(--gold2),var(--gold) 40%,#fff3cf 50%,var(--gold) 60%,var(--gold2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+h1 .hl svg{position:absolute;inset-inline:0;bottom:-.08em;width:100%;height:.3em;overflow:visible}
+h1 .hl path{fill:none;stroke:var(--cyan);stroke-width:4;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s 1.4s var(--ease) forwards}
+.reveal-line{display:block;overflow:hidden}
+.reveal-line>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.ready .reveal-line>span{transform:none}
+.ready .reveal-line:nth-child(2)>span{transition-delay:.12s}
+.ready .reveal-line:nth-child(3)>span{transition-delay:.24s}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:560px}
+.typer{color:var(--ink);font-weight:700;white-space:nowrap}
+.typer .en{color:var(--cyan2)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:22px;margin-top:44px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatars span{width:42px;height:42px;border-radius:50%;border:2px solid var(--n900);margin-inline-start:-12px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--n950)}
+.avatars span:first-child{margin:0}
+.proof .t b{font-family:"Space Grotesk";font-size:22px}
+.proof .t div{font-size:14px;color:var(--mute)}
+.stars{color:var(--gold);letter-spacing:2px}
+.sep{width:1px;height:42px;background:rgba(255,255,255,.12)}
+
+/* console card */
+.console{position:relative;border-radius:28px;padding:22px;background:linear-gradient(160deg,rgba(28,42,102,.75),rgba(10,16,41,.85));border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(235,202,125,.06) inset;backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .2s ease-out}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--gold) 80%,var(--cyan) 90%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.c-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px}
+.c-top .live{display:flex;align-items:center;gap:8px;color:#7cf0b0;font-family:"Space Grotesk"}
+.c-top .live i{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 12px #3ee08f;animation:blink 1.4s infinite}
+.c-top .tag{font-family:"Space Grotesk";color:var(--mute);direction:ltr}
+.panel{background:rgba(5,8,23,.6);border:1px solid rgba(255,255,255,.06);border-radius:16px;position:relative;overflow:hidden}
+.panel canvas{display:block;width:100%}
+.panel .lbl{position:absolute;top:10px;inset-inline-start:12px;font-size:11px;color:var(--mute);font-family:"Space Grotesk";letter-spacing:.12em;direction:ltr}
+.c-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;direction:ltr;text-align:left}
+.kpi small{display:block;font-size:10.5px;color:var(--mute);letter-spacing:.1em;font-family:"Space Grotesk"}
+.kpi b{font-family:"Space Grotesk";font-size:20px;font-weight:700}
+.kpi b em{font-style:normal;font-size:12px;color:var(--mute);margin-left:3px}
+.float-badge{position:absolute;padding:12px 16px;border-radius:16px;background:rgba(10,16,41,.88);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;align-items:center;gap:12px;font-size:14px;animation:bob 6s ease-in-out infinite}
+.float-badge .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.fb1{top:-26px;inset-inline-start:-40px}
+.fb2{bottom:-30px;inset-inline-end:-30px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-size:12px;letter-spacing:.2em}
+.scroll-hint i{width:24px;height:38px;border:2px solid rgba(255,255,255,.25);border-radius:14px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;padding:26px 0;border-block:1px solid rgba(255,255,255,.06);background:linear-gradient(90deg,var(--n950),var(--n900),var(--n950));overflow:hidden;direction:ltr}
+.track{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}
+.track span{font-family:"Space Grotesk";font-size:26px;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(235,202,125,.45);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.track span::after{content:"✦";-webkit-text-stroke:0;color:var(--cyan);font-size:16px}
+.track span:nth-child(3n){color:var(--ink);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:1}
+.sec{padding:130px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.04em}
+.eyebrow::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+h2{font-size:clamp(32px,4vw,56px);font-weight:900;line-height:1.25;margin:14px 0 16px}
+h2 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--mute);font-size:18px;max-width:620px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{position:relative;padding:34px 28px;border-radius:var(--r);background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.stat::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(235,202,125,.15);box-shadow:0 0 0 20px rgba(235,202,125,.03),0 0 0 44px rgba(235,202,125,.02)}
+.stat b{font-family:"Space Grotesk";font-size:clamp(40px,4vw,58px);font-weight:700;line-height:1;display:block;direction:ltr;text-align:right;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:12px;color:var(--mute);font-weight:600}
+.stat .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:22px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width 2.2s var(--ease)}
+.stat.in .bar i{width:var(--w)}
+
+/* courses */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font-family:inherit;font-size:15px;font-weight:700;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--mute);cursor:pointer;transition:.3s}
+.filters button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.filters button.on{background:var(--gold);color:var(--n950);border-color:var(--gold)}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;border-radius:var(--r);padding:26px;background:linear-gradient(180deg,rgba(28,42,102,.45),rgba(14,22,56,.6));border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:transform .5s var(--ease),border-color .4s,opacity .4s;min-height:300px;display:flex;flex-direction:column;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(235,202,125,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-8px);border-color:rgba(235,202,125,.35)}
+.card:hover::before{opacity:1}
+.card.hide{display:none}
+.card .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.card .ic svg{width:30px;height:30px}
+.card .cat{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--cyan2);margin-bottom:6px}
+.card h3{font-size:20px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.card p{color:var(--mute);font-size:14.5px;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.1);font-size:13px;color:var(--mute)}
+.card .go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(235,202,125,.12);color:var(--gold);transition:.4s var(--ease)}
+.card:hover .go{background:var(--gold);color:var(--n950);transform:rotate(-45deg)}
+.card.feature{grid-column:span 2;background:linear-gradient(135deg,rgba(235,202,125,.16),rgba(28,42,102,.55) 45%,rgba(0,160,214,.12));border-color:rgba(235,202,125,.3)}
+.card.feature h3{font-size:28px}
+.card .badge{position:absolute;top:22px;inset-inline-end:22px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.card.feature .ring{position:absolute;inset-inline-end:-90px;bottom:-90px;width:300px;height:300px;z-index:-1;opacity:.6}
+
+/* path */
+.path-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.sticky{position:sticky;top:130px}
+.steps{position:relative;padding-inline-start:46px}
+.steps .rail{position:absolute;inset-inline-start:15px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.08);border-radius:2px}
+.steps .rail i{position:absolute;inset:0 0 auto 0;height:0;background:linear-gradient(var(--cyan),var(--gold));border-radius:2px;box-shadow:0 0 18px var(--gold)}
+.step{position:relative;padding:26px 28px;margin-bottom:22px;border-radius:var(--r);background:var(--glass);border:1px solid rgba(255,255,255,.07);transition:.5s var(--ease)}
+.step::before{content:attr(data-n);position:absolute;inset-inline-start:-46px;top:26px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:14px;background:var(--n900);border:2px solid rgba(255,255,255,.15);transition:.5s}
+.step.lit{background:linear-gradient(135deg,rgba(235,202,125,.1),rgba(255,255,255,.03));border-color:rgba(235,202,125,.25)}
+.step.lit::before{background:var(--gold);color:var(--n950);border-color:var(--gold);box-shadow:0 0 0 6px rgba(235,202,125,.15)}
+.step h4{font-size:21px;font-weight:800;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15.5px}
+.step .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;direction:ltr;justify-content:flex-end}
+.step .tags span{font-family:"Space Grotesk";font-size:12px;padding:4px 10px;border-radius:8px;background:rgba(0,160,214,.12);color:var(--cyan2);border:1px solid rgba(0,160,214,.2)}
+
+/* reach */
+.reach{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.radar{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.radar svg{width:100%;height:100%;overflow:visible}
+.radar .sweep{transform-origin:280px 280px;animation:rot 6s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.radar .node circle.p{animation:pulse 2.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(4);opacity:0}}
+.radar text{font-family:Cairo;font-size:15px;font-weight:700;fill:var(--ink)}
+.radar .flow{stroke-dasharray:4 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pillars{display:grid;gap:16px}
+.pill{display:flex;gap:18px;padding:22px;border-radius:var(--r);background:var(--glass);border:1px solid rgba(255,255,255,.07)}
+.pill .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(235,202,125,.1);color:var(--gold)}
+.pill h4{font-size:19px;font-weight:800}
+.pill p{color:var(--mute);font-size:15px}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tl::before{content:"";position:absolute;top:31px;inset-inline:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.5}
+.ms{position:relative;padding-top:70px}
+.ms .pin{position:absolute;top:18px;inset-inline-start:0;width:28px;height:28px;border-radius:50%;background:var(--n950);border:2px solid var(--gold);display:grid;place-items:center}
+.ms .pin::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.ms .box{padding:24px;border-radius:var(--r);background:linear-gradient(180deg,var(--glass2),transparent);border:1px solid rgba(255,255,255,.07);height:100%;transition:.4s var(--ease)}
+.ms .box:hover{transform:translateY(-6px);border-color:rgba(235,202,125,.3)}
+.ms time{font-family:"Space Grotesk";color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.08em}
+.ms h4{font-size:18px;font-weight:800;margin:8px 0;line-height:1.5}
+.ms p{color:var(--mute);font-size:14.5px}
+.ms .logo{margin-top:16px;font-family:"Space Grotesk";font-weight:700;font-size:18px;opacity:.85}
+.partners{display:flex;justify-content:center;align-items:center;gap:60px;flex-wrap:wrap;margin-top:70px;padding:30px;border-radius:var(--r);border:1px dashed rgba(255,255,255,.1)}
+.partners span{font-family:"Space Grotesk";font-size:24px;font-weight:700;color:rgba(238,241,251,.45);transition:.3s;direction:ltr}
+.partners span:hover{color:var(--ink)}
+
+/* reviews */
+.rev-top{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-bottom:46px;padding:34px 40px;border-radius:28px;background:linear-gradient(135deg,rgba(235,202,125,.12),rgba(28,42,102,.4));border:1px solid rgba(235,202,125,.2)}
+.score{font-family:"Space Grotesk";font-size:96px;font-weight:700;line-height:.9;color:var(--gold)}
+.score-meta .stars{font-size:24px}
+.bars{display:grid;gap:6px;direction:ltr;max-width:420px}
+.bars div{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center;font-family:"Space Grotesk";font-size:13px;color:var(--mute)}
+.bars div i{height:8px;border-radius:8px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.bars div i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--gold);border-radius:8px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rcard{padding:30px;border-radius:var(--r);background:var(--glass);border:1px solid rgba(255,255,255,.07);position:relative}
+.rcard .q{position:absolute;top:14px;inset-inline-end:24px;font-size:90px;line-height:1;color:rgba(235,202,125,.12);font-family:Georgia,serif}
+.rcard p{font-size:17px;margin:14px 0 22px}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--n950)}
+.who b{display:block}
+.who small{color:var(--mute);font-size:13px}
+.g{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tm{padding:30px;border-radius:var(--r);background:var(--glass);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:18px;transition:.4s var(--ease)}
+.tm:hover{border-color:rgba(0,160,214,.4);transform:translateY(-4px)}
+.tm .av{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:24px;font-weight:900;background:linear-gradient(135deg,var(--n700),var(--n850));border:1px solid rgba(235,202,125,.3);color:var(--gold)}
+.tm b{font-size:19px;display:block}
+.tm small{color:var(--cyan2);font-weight:700}
+.trainers{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.trainers span{padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.07);font-size:14px;color:var(--mute)}
+
+/* cta */
+.final{position:relative;border-radius:36px;overflow:hidden;padding:90px 60px;text-align:center;background:radial-gradient(80% 120% at 50% 0%,var(--n700),var(--n900));border:1px solid rgba(235,202,125,.25)}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.final>*:not(canvas){position:relative}
+.final h2{font-size:clamp(36px,5vw,68px)}
+.final .cta{justify-content:center}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:18px}
+.cinfo{display:grid;gap:14px}
+.ci{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:var(--r);background:var(--glass);border:1px solid rgba(255,255,255,.07);transition:.3s}
+a.ci:hover{border-color:rgba(235,202,125,.35);background:var(--glass2)}
+.ci .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(0,160,214,.12);color:var(--cyan2)}
+.ci small{color:var(--mute);display:block;font-size:13px}
+.ci b{font-size:17px}
+.open{color:#7cf0b0}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.08);min-height:380px;position:relative;background:var(--n900)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:invert(.9) hue-rotate(185deg) saturate(.7) contrast(.95)}
+
+footer{padding:60px 0 40px;margin-top:100px;border-top:1px solid rgba(255,255,255,.06)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass);border:1px solid rgba(255,255,255,.08);transition:.3s}
+.social a:hover{background:var(--gold);color:var(--n950);transform:translateY(-3px)}
+.social svg{width:18px;height:18px}
+.copy{color:var(--mute);font-size:14px;margin-top:30px;text-align:center}
+
+.wa{position:fixed;bottom:26px;left:26px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waPulse 2.4s infinite}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.wa svg{width:30px;height:30px;fill:#fff}
+.progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:100;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--cyan))}
+
+@media (max-width:1080px){
+  .hero-grid,.path-wrap,.reach,.contact{grid-template-columns:1fr}
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:repeat(2,1fr)}
+  .reviews,.team{grid-template-columns:1fr}
+  .sticky{position:static}
+  .links{display:none}
+  .fb1{inset-inline-start:0}.fb2{inset-inline-end:0}
+}
+@media (max-width:640px){
+  .courses,.stats,.tl{grid-template-columns:1fr}
+  .card.feature{grid-column:auto}
+  .rev-top{grid-template-columns:1fr}
+  .nav-in .btn-gold{padding:10px 16px;font-size:14px}
+  .brand small{display:none}
+  .final{padding:60px 24px}
+  .sec{padding:90px 0}
+  .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reveal-line>span{transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div id="glow"></div>
+
+<!-- preloader -->
+<div id="loader"><div class="ld">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="66" r="7" fill="#EBCA7D"/>
+    <path class="arc" d="M34 52a22 22 0 0 1 32 0" stroke="#00A0D6"/>
+    <path class="arc a2" d="M24 42a36 36 0 0 1 52 0" stroke="#EBCA7D"/>
+    <path class="arc a3" d="M14 32a50 50 0 0 1 72 0" stroke="#CD4D59"/></svg>
+  <div class="ld-t">MY COMMUNICATION</div>
+</div></div>
+
+<nav><div class="wrap nav-in">
+  <a href="#top" class="brand" aria-label="My Communication">
+    <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#131d4a"/><circle cx="50" cy="66" r="7" fill="#EBCA7D"/>
+      <path d="M36 54a20 20 0 0 1 28 0" stroke="#00A0D6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M27 45a33 33 0 0 1 46 0" stroke="#EBCA7D" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M18 36a46 46 0 0 1 64 0" stroke="#CD4D59" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <span><b class="en">MY COMMUNICATION</b><small>أكاديمية اتصالاتي</small></span>
+  </a>
+  <div class="links">
+    <a href="#courses">الدورات</a><a href="#path">المسار المهني</a><a href="#milestones">الإنجازات</a><a href="#reviews">آراء المتدربين</a><a href="#contact">تواصل معنا</a>
+  </div>
+  <a href="#contact" class="btn btn-gold mag">ابدأ رحلتك
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="net"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="chip"><span class="dot"><i></i></span>أول أكاديمية متخصصة بهندسة الاتصالات في الشرق الأوسط</span>
+      <h1>
+        <span class="reveal-line"><span>كل ما تحتاجه لإتقان</span></span>
+        <span class="reveal-line"><span><span class="hl">هندسة الاتصالات<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 6"/></svg></span></span></span>
+        <span class="reveal-line"><span>في مكان واحد.</span></span>
+      </h1>
+      <p class="lead">تدريب عملي باللغة العربية على يد مهندسين خبراء — من أساسيات الاتصالات حتى
+        <span class="typer"><span class="en" id="typed">5G NR</span><span class="caret"></span></span>
+        — مع شهادات تفتح لك أبواب سوق العمل.</p>
+      <div class="cta">
+        <a href="#courses" class="btn btn-gold mag">استكشف الدورات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        <a href="https://wa.me/962782626313" target="_blank" rel="noopener" class="btn btn-ghost mag">استشارة مجانية عبر واتساب</a>
+      </div>
+      <div class="proof">
+        <div class="avatars">
+          <span style="background:#EBCA7D">ع</span><span style="background:#4fd3ff">ل</span><span style="background:#CD4D59;color:#fff">ع</span><span style="background:#F1D89D">+</span>
+        </div>
+        <div class="t"><b class="en">10,000+</b><div>مهندس انضم إلى الأكاديمية</div></div>
+        <div class="sep"></div>
+        <div class="t"><b class="en">4.9 <span class="stars">★★★★★</span></b><div>تقييم Google من 81 مراجعة</div></div>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="console" id="console">
+        <div class="c-top"><span class="live"><i></i>LIVE LAB</span><span class="tag">gNB-AMM-01 · n78 · 3.5 GHz</span></div>
+        <div class="panel"><span class="lbl">MODULATED CARRIER · 64-QAM</span><canvas id="wave" height="140"></canvas></div>
+        <div class="c-row">
+          <div class="panel"><span class="lbl">CONSTELLATION</span><canvas id="const" height="170"></canvas></div>
+          <div class="panel"><span class="lbl">SPECTRUM</span><canvas id="spec" height="170"></canvas></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>SINR</small><b id="k1">24.6<em>dB</em></b></div>
+          <div class="kpi"><small>THROUGHPUT</small><b id="k2">1.42<em>Gbps</em></b></div>
+          <div class="kpi"><small>LATENCY</small><b id="k3">4.1<em>ms</em></b></div>
+        </div>
+      </div>
+      <div class="float-badge fb1"><span class="ic" style="background:rgba(235,202,125,.15);color:#EBCA7D">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3.5 2 1-4-3-2.7 4-.3L12 6l1.5 4 4 .3-3 2.7 1 4z"/><circle cx="12" cy="12" r="10"/></svg></span>
+        <div><b>شهادة معتمدة</b><div style="color:var(--mute);font-size:12px">بالشراكة مع IEEE</div></div></div>
+      <div class="float-badge fb2"><span class="ic" style="background:rgba(0,160,214,.15);color:#4fd3ff">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+        <div><b class="en">20,000+ min</b><div style="color:var(--mute);font-size:12px">من الشروحات المرئية</div></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i>SCROLL</div>
+</header>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<!-- STATS -->
+<section class="sec" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv" style="--w:92%"><b data-count="10000">0</b><span>متدرب ملتحق بالأكاديمية</span><div class="bar"><i></i></div></div>
+      <div class="stat rv" style="--w:70%"><b data-count="6000">0</b><span>خريج من دوراتنا</span><div class="bar"><i></i></div></div>
+      <div class="stat rv" style="--w:100%"><b data-count="20000">0</b><span>دقيقة من الشروحات المرئية</span><div class="bar"><i></i></div></div>
+      <div class="stat rv" style="--w:80%"><b data-count="7000">0</b><span>تعليق إيجابي على الدروس</span><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="sec" id="courses">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">الدورات التدريبية</span>
+        <h2>مسارات تُصمّم <em>مهندس المستقبل</em></h2>
+        <p class="sub">محتوى عملي يواكب أحدث تقنيات القطاع — من الشبكات اللاسلكية والألياف الضوئية إلى الذكاء الاصطناعي وتحليل البيانات.</p></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">الكل</button><button data-f="wireless">لاسلكي</button><button data-f="fiber">ألياف وشبكات</button><button data-f="ai">ذكاء اصطناعي وبيانات</button><button data-f="career">مهني</button>
+      </div>
+    </div>
+    <div class="courses" id="grid"></div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="sec" id="path" style="background:linear-gradient(180deg,transparent,rgba(19,29,74,.35),transparent)">
+  <div class="wrap path-wrap">
+    <div class="sticky rv">
+      <span class="eyebrow">رحلتك معنا</span>
+      <h2>من مقاعد الدراسة<br>إلى <em>أبراج الاتصالات</em></h2>
+      <p class="sub">مسار واضح يأخذك خطوة بخطوة من الأساسيات حتى أول مقابلة عمل — مع متابعة دائمة من فريق المدربين ومنسقي الأقاليم.</p>
+      <div class="cta"><a href="#contact" class="btn btn-gold mag">احجز استشارة هندسية</a></div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="step" data-n="01"><h4>الأساسيات المتكاملة</h4><p>بناء أساس متين في هندسة الاتصالات: الإشارات، التعديل والترميز، وبنية الشبكات الحديثة.</p><div class="tags"><span>Modulation</span><span>Coding</span><span>RF Basics</span></div></div>
+      <div class="step" data-n="02"><h4>الشبكات الخلوية End-to-End</h4><p>من الـ RAN إلى الـ Core: فهم عميق لأجيال الشبكات من 2G حتى الجيل الخامس.</p><div class="tags"><span>LTE</span><span>5G NR</span><span>RAN</span><span>Core</span></div></div>
+      <div class="step" data-n="03"><h4>النقل والألياف الضوئية</h4><p>شبكات النقل وتقنيات الألياف التي تحمل حركة البيانات عبر المدن والقارات.</p><div class="tags"><span>GPON</span><span>XGS-PON</span><span>DWDM</span><span>Transmission</span></div></div>
+      <div class="step" data-n="04"><h4>الشبكات والذكاء الاصطناعي</h4><p>مهارات المستقبل: CCNA، تحليل البيانات، الرؤية الحاسوبية، وهندسة الأوامر للمهندسين.</p><div class="tags"><span>CCNA</span><span>Data</span><span>AI Prompting</span><span>Computer Vision</span></div></div>
+      <div class="step" data-n="05"><h4>الجاهزية لسوق العمل</h4><p>سيرة ذاتية احترافية لمهندس الاتصالات، شهادات معتمدة، وأيام وظيفية تربطك بأصحاب العمل مباشرة.</p><div class="tags"><span>CV</span><span>Certificate</span><span>Job Day</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REACH -->
+<section class="sec">
+  <div class="wrap reach">
+    <div class="radar rv">
+      <svg viewBox="0 0 560 560" id="radar">
+        <defs>
+          <radialGradient id="rg"><stop offset="0" stop-color="#EBCA7D" stop-opacity=".35"/><stop offset="1" stop-color="#EBCA7D" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#00A0D6" stop-opacity="0"/><stop offset="1" stop-color="#00A0D6" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="rgba(255,255,255,.07)">
+          <circle cx="280" cy="280" r="70"/><circle cx="280" cy="280" r="140"/><circle cx="280" cy="280" r="210"/><circle cx="280" cy="280" r="270"/>
+          <path d="M10 280h540M280 10v540"/></g>
+        <path class="sweep" d="M280 280 L550 280 A270 270 0 0 0 471 89 Z" fill="url(#sw)"/>
+        <circle cx="280" cy="280" r="90" fill="url(#rg)"/>
+        <g id="links"></g>
+        <g id="nodes"></g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">من عمّان إلى الوطن العربي</span>
+      <h2>نُطلق إشارتنا من <em>عمّان</em><br>لتصل إلى كل مهندس عربي</h2>
+      <p class="sub" style="margin-bottom:30px">بفضل منسقي الأقاليم والتعلم عبر الإنترنت، تصل الأكاديمية إلى المهندسين أينما كانوا.</p>
+      <div class="pillars">
+        <div class="pill rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></div><div><h4>رؤيتنا</h4><p>أن نكون من الروّاد عالمياً في تدريب مهندسي الاتصالات عبر الإنترنت، وتمكينهم بالمعرفة والمهارات الحديثة أينما كانوا.</p></div></div>
+        <div class="pill rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19l6-6 4 4 6-10"/><path d="M14 7h6v6"/></svg></div><div><h4>مهمتنا</h4><p>تعليم احترافي يجمع بين محتوى متطور وخبراء متخصصين وتجربة تفاعلية، لتأهيل المهندسين بمهارات وشهادات تواكب القطاع.</p></div></div>
+        <div class="pill rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg></div><div><h4>قيمنا</h4><p>التميّز · الابتكار · التمكين · التعاون · التعلم مدى الحياة · النزاهة · النهج المتمركز حول المتعلم.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="sec" id="milestones">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">إنجازات الأكاديمية</span><h2>محطات صنعت <em>الفرق</em></h2><p class="sub">شراكات استراتيجية تنهض بواقع مهندس الاتصالات العربي.</p></div></div>
+    <div class="tl">
+      <div class="ms rv"><span class="pin"></span><div class="box"><time class="en">12 · 07 · 2024</time><h4>اتفاقية بين أكاديمية اتصالاتي و IEEE</h4><p>تعاون مع أكبر منظمة مهنية تقنية في العالم.</p><div class="logo" style="color:#4fd3ff">IEEE</div></div></div>
+      <div class="ms rv"><span class="pin"></span><div class="box"><time class="en">30 · 08 · 2024</time><h4>تعاون استراتيجي في السعودية</h4><p>شراكة ترسم ملامح المستقبل في التعليم والتكنولوجيا.</p><div class="logo" style="color:#7cf0b0">KSA</div></div></div>
+      <div class="ms rv"><span class="pin"></span><div class="box"><time class="en">05 · 04 · 2025</time><h4>التعاقد مع Orange Digital Center</h4><p>لتقديم تدريبات مجانية متخصصة للمهندسين.</p><div class="logo" style="color:#ff8a3d">Orange</div></div></div>
+      <div class="ms rv"><span class="pin"></span><div class="box"><time class="en">04 · 09 · 2025</time><h4>اليوم الوظيفي الأول</h4><p>ربط خريجي الأكاديمية بأصحاب العمل مباشرة.</p><div class="logo" style="color:var(--gold)">Job Day</div></div></div>
+    </div>
+    <div class="partners rv"><span>IEEE</span><span>Orange Digital Center</span><span>Cisco CCNA</span><span>5G NR</span></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">آراء المتدربين</span><h2>ثقة <em>81 مراجعة</em> على Google</h2></div></div>
+    <div class="rev-top rv">
+      <div><div class="score">4.9</div><div class="score-meta"><span class="stars">★★★★★</span><div style="color:var(--mute)">متوسط تقييم Google</div></div></div>
+      <div class="bars">
+        <div>5<i style="--w:94%"></i></div><div>4<i style="--w:5%"></i></div><div>3<i style="--w:1%"></i></div><div>2<i style="--w:0%"></i></div><div>1<i style="--w:1%"></i></div>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="rcard rv"><span class="q">”</span><span class="stars">★★★★★</span><p>أكاديمية رائدة ومتكاملة، تركز على تعزيز الكفاءات وصقل الخبرات لضمان وصول طلابها إلى النجاح والتفوق.</p><div class="who"><span class="av" style="background:#EBCA7D">ع</span><div><b>Essa Mlhem</b><small class="g">مراجعة على Google</small></div></div></div>
+      <div class="rcard rv"><span class="q">”</span><span class="stars">★★★★★</span><p>أفضل المنصات التعليمية في الوطن العربي.. شرح واضح وتدريب عملي مميز ومتابعة دائمة، وشهادات تفتح مجالات توظيف كثيرة 💙</p><div class="who"><span class="av" style="background:#4fd3ff">ل</span><div><b>Lubna Alkhatib</b><small class="g">مراجعة على Google</small></div></div></div>
+      <div class="rcard rv"><span class="q">”</span><span class="stars">★★★★★</span><p>اتصالاتي أفضل أكاديمية على الإطلاق — فريق خبير وتعامل راقٍ، مناسبة لكل المهتمين بتطوير خبراتهم في التكنولوجيا.</p><div class="who"><span class="av" style="background:#CD4D59;color:#fff">ع</span><div><b>Abeer Albaradee</b><small class="g">مراجعة على Google</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">الفريق</span><h2>خبراء يقفون خلف <em>نجاحك</em></h2></div></div>
+    <div class="team">
+      <div class="tm rv"><span class="av">ز</span><div><b>د. زينب آل ماجد</b><small>المدير الإداري</small></div></div>
+      <div class="tm rv"><span class="av">إ</span><div><b>م. إبراهيم إبراهيم</b><small>المدير التنفيذي</small></div></div>
+      <div class="tm rv"><span class="av">ع</span><div><b>م. علاء غسان رجب</b><small class="en">CSO</small></div></div>
+    </div>
+    <div class="trainers rv">
+      <span>م. نائل ميري — مشرف المدربين التقنيين</span><span>م. محمد شكر</span><span>م. محمد منصور</span><span>م. يزن عقيل</span><span>م. بتول مهنا</span><span>م. آلاء الخليل</span>
+      <span>+ منسقو أقاليم: سوريا · السودان · ليبيا · اليمن</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="final rv">
+      <canvas id="waves"></canvas>
+      <span class="eyebrow">الإشارة جاهزة</span>
+      <h2>ابدأ رحلتك لتصبح<br><em>خبيراً في الاتصالات</em> اليوم</h2>
+      <p class="sub" style="margin:0 auto">انضم إلى أكثر من 10,000 مهندس عربي — تحدّث مع مستشارنا واختر المسار الأنسب لك.</p>
+      <div class="cta">
+        <a href="https://wa.me/962782626313" target="_blank" rel="noopener" class="btn btn-gold mag">تواصل عبر واتساب</a>
+        <a href="https://my-communication.com/courses" target="_blank" rel="noopener" class="btn btn-ghost mag">تصفّح جميع الدورات</a>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="cinfo">
+        <a class="ci rv" href="https://maps.app.goo.gl/dzT4LxwJ5F9bvqD18" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><small>العنوان</small><b>شارع وصفي التل 38، عمّان، الأردن</b></div></a>
+        <a class="ci rv" href="tel:+962782626313"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>الهاتف / واتساب</small><b class="en" style="direction:ltr;display:inline-block">+962 7 8262 6313</b></div></a>
+        <a class="ci rv" href="mailto:admin@my-communication.com"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>البريد الإلكتروني</small><b class="en">admin@my-communication.com</b></div></a>
+        <div class="ci rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>ساعات العمل</small><b><span class="open">● مفتوح</span> — حتى الساعة 10 مساءً</b></div></div>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="موقع الأكاديمية" src="https://maps.google.com/maps?q=My%20Communication%20Academy%2C%20Wasfi%20Al-Tal%2038%2C%20Amman&z=15&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#131d4a"/><circle cx="50" cy="66" r="7" fill="#EBCA7D"/><path d="M36 54a20 20 0 0 1 28 0" stroke="#00A0D6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M27 45a33 33 0 0 1 46 0" stroke="#EBCA7D" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18 36a46 46 0 0 1 64 0" stroke="#CD4D59" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <span><b class="en">MY COMMUNICATION</b><small>أكاديمية اتصالاتي</small></span></a>
+      <div class="social">
+        <a href="https://www.facebook.com/mycommunication2021" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+        <a href="https://instagram.com/mycommunication2021" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.linkedin.com/company/my-communication-b16a69204/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v2c.6-1.2 2-2.3 4-2.3 4 0 4.5 2.6 4.5 6V21h-4v-5.5c0-1.5 0-3.3-2-3.3s-2.4 1.6-2.4 3.2V21H10z"/></svg></a>
+        <a href="https://youtube.com/channel/UCEj22q9t0-hqs1lePKeZ9FA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.2-1C16 4.5 12 4.5 12 4.5s-4 0-6.9.2c-.4.1-1.4.1-2.2 1C2.2 6.4 2 8 2 8s-.2 1.9-.2 3.8v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 6.9.2 6.9.2s4 0 6.9-.2c.4-.1 1.4-.1 2.2-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.7C22.2 9.9 22 8 22 8zM10 15V9l5.2 3z"/></svg></a>
+        <a href="https://twitter.com/MyCommunicatio3" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.6 5.7zm-1.1 16.2h1.8L6.7 4.7H4.8z"/></svg></a>
+      </div>
+    </div>
+    <div class="copy">© <span class="en" id="yr">2026</span> My Communication Academy — أكاديمية اتصالاتي. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/962782626313" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5 0-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+
+/* loader */
+addEventListener('load',()=>setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},RM?0:1300));
+setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},3500);
+
+/* cursor glow + scroll progress */
+const glow=$('#glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`},{passive:true});
+
+/* magnetic buttons */
+if(!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* typer */
+(()=>{const words=['5G NR','Optical Fiber','CCNA','LTE & RAN','AI for Telecom','Transmission'];let w=0,i=0,del=false;const el=$('#typed');
+  if(RM)return;function tick(){const s=words[w];el.textContent=s.slice(0,i);if(!del&&i++===s.length){del=true;return setTimeout(tick,1600)}if(del&&i--===0){del=false;w=(w+1)%words.length;i=0}setTimeout(tick,del?40:85)}setTimeout(tick,2200)})();
+
+/* marquee */
+(()=>{const t=['5G NR','LTE','GPON','XGS-PON','RAN','Core Network','Transmission','CCNA','Optical Fiber','Microwave','AI Prompting','Data Analysis','Computer Vision','RF Planning','DWDM'];
+  const html=t.map(x=>`<span>${x}</span>`).join('');$('#track').innerHTML=html+html})();
+
+/* hero network canvas */
+(()=>{const c=$('#net'),x=c.getContext('2d');let W,H,D=devicePixelRatio||1,nodes=[],packets=[],mouse={x:-999,y:-999};
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+    const n=Math.min(90,Math.floor(W*H/16000));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,t:Math.random()<.12,ph:Math.random()*6}))}
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  c.parentElement.addEventListener('pointerleave',()=>mouse.x=-999);
+  const L=150;
+  function frame(tm){x.clearRect(0,0,W,H);
+    for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+      const dm=Math.hypot(n.x-mouse.x,n.y-mouse.y);if(dm<180){n.x+=(mouse.x-n.x)*.003;n.y+=(mouse.y-n.y)*.003}}
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<L){x.strokeStyle=`rgba(120,160,255,${(1-d/L)*.22})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+        if(Math.random()<.0009&&packets.length<40)packets.push({a,b,p:0,c:Math.random()<.5?'#EBCA7D':'#4fd3ff'})}}
+    for(const n of nodes){const dm=Math.hypot(n.x-mouse.x,n.y-mouse.y);
+      if(dm<200){x.strokeStyle=`rgba(235,202,125,${(1-dm/200)*.5})`;x.beginPath();x.moveTo(n.x,n.y);x.lineTo(mouse.x,mouse.y);x.stroke()}
+      if(n.t){const r=((tm/40+n.ph*30)%90);x.strokeStyle=`rgba(0,160,214,${.5*(1-r/90)})`;x.lineWidth=1.2;x.beginPath();x.arc(n.x,n.y,r,0,7);x.stroke();
+        x.fillStyle='#4fd3ff';x.beginPath();x.moveTo(n.x,n.y-9);x.lineTo(n.x-5,n.y+6);x.lineTo(n.x+5,n.y+6);x.closePath();x.globalAlpha=.8;x.fill();x.globalAlpha=1}
+      else{x.fillStyle=dm<200?'#EBCA7D':'rgba(200,210,255,.55)';x.beginPath();x.arc(n.x,n.y,dm<200?2.4:1.6,0,7);x.fill()}}
+    packets=packets.filter(k=>{k.p+=.012;if(k.p>=1)return false;const px=k.a.x+(k.b.x-k.a.x)*k.p,py=k.a.y+(k.b.y-k.a.y)*k.p;
+      x.shadowBlur=12;x.shadowColor=k.c;x.fillStyle=k.c;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;return true});
+    if(!RM)requestAnimationFrame(frame)}
+  requestAnimationFrame(frame)})();
+
+/* console instruments */
+(()=>{const mk=id=>{const c=$(id),x=c.getContext('2d'),D=devicePixelRatio||1;const fit=()=>{c.width=c.offsetWidth*D;c.height=c.getAttribute('height')*D;x.setTransform(D,0,0,D,0,0)};fit();addEventListener('resize',fit);return{c,x,w:()=>c.offsetWidth,h:()=>+c.getAttribute('height')}};
+  const W=mk('#wave'),C=mk('#const'),S=mk('#spec');
+  const pts=[];for(let i=-3;i<=3;i+=2)for(let j=-3;j<=3;j+=2)pts.push([i,j]);
+  const trail=[];
+  function draw(t){t/=1000;
+    // waveform
+    let {x}=W,w=W.w(),h=W.h();x.clearRect(0,0,w,h);
+    x.strokeStyle='rgba(255,255,255,.05)';for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,h*i/6);x.lineTo(w,h*i/6);x.stroke()}
+    const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#00A0D6');g.addColorStop(.5,'#EBCA7D');g.addColorStop(1,'#CD4D59');
+    x.strokeStyle=g;x.lineWidth=2;x.shadowBlur=10;x.shadowColor='#4fd3ff';x.beginPath();
+    for(let i=0;i<=w;i+=2){const u=i/w;const env=.55+.35*Math.sin(u*6+t*1.7)*Math.cos(u*2.3-t);const y=h/2+Math.sin(u*70-t*9)*env*(h*.36);i?x.lineTo(i,y):x.moveTo(i,y)}
+    x.stroke();x.shadowBlur=0;
+    x.strokeStyle='rgba(235,202,125,.25)';x.setLineDash([4,6]);x.beginPath();
+    for(let i=0;i<=w;i+=2){const u=i/w;const env=.55+.35*Math.sin(u*6+t*1.7)*Math.cos(u*2.3-t);const y=h/2-env*(h*.36);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.setLineDash([]);
+    // constellation
+    ({x}=C);w=C.w();h=C.h();x.fillStyle='rgba(5,8,23,.25)';x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.moveTo(w/2,10);x.lineTo(w/2,h-10);x.moveTo(10,h/2);x.lineTo(w-10,h/2);x.stroke();
+    const sc=Math.min(w,h)/9.5;
+    for(let k=0;k<10;k++){const p=pts[(Math.random()*16)|0],n=.28;const px=w/2+(p[0]+(Math.random()-.5)*n)*sc,py=h/2+(p[1]+(Math.random()-.5)*n)*sc;
+      x.fillStyle=Math.random()<.5?'#EBCA7D':'#4fd3ff';x.beginPath();x.arc(px,py,1.6,0,7);x.fill()}
+    // spectrum
+    ({x}=S);w=S.w();h=S.h();x.clearRect(0,0,w,h);const bars=34,bw=w/bars;
+    for(let i=0;i<bars;i++){const u=i/bars;const base=Math.exp(-Math.pow((u-.5)*3.2,2));const v=Math.max(.06,base*(.75+.25*Math.sin(t*5+i*.7))+Math.random()*.06);
+      const bh=v*(h-34);const gg=x.createLinearGradient(0,h-bh,0,h);gg.addColorStop(0,'#EBCA7D');gg.addColorStop(1,'rgba(0,160,214,.3)');
+      x.fillStyle=gg;x.fillRect(i*bw+1.5,h-8-bh,bw-3,bh)}
+    if(!RM)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+  setInterval(()=>{$('#k1').innerHTML=(23+Math.random()*3).toFixed(1)+'<em>dB</em>';$('#k2').innerHTML=(1.3+Math.random()*.3).toFixed(2)+'<em>Gbps</em>';$('#k3').innerHTML=(3.6+Math.random()*1.2).toFixed(1)+'<em>ms</em>'},900);
+  // tilt
+  const cs=$('#console');if(!RM){cs.parentElement.addEventListener('pointermove',e=>{const r=cs.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-10,ry=((e.clientX-r.left)/r.width-.5)*12;cs.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`});
+    cs.parentElement.addEventListener('pointerleave',()=>cs.style.transform='')}})();
+
+/* courses */
+(()=>{const I={
+  tower:'<svg viewBox="0 0 24 24" fill="none" stroke="#EBCA7D" stroke-width="1.8" stroke-linecap="round"><path d="M12 10 7 22m5-12 5 12M9 17h6"/><circle cx="12" cy="9" r="1.6" fill="#EBCA7D"/><path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7M5.5 3a9 9 0 0 0 0 12M18.5 3a9 9 0 0 1 0 12"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="#4fd3ff" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 9a4 4 0 0 1 6 0M10.5 11a2 2 0 0 1 3 0"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="#EBCA7D" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><path d="M9.5 14.5 11 9.5h2l1.5 5M10 13h4"/></svg>',
+  fiber:'<svg viewBox="0 0 24 24" fill="none" stroke="#4fd3ff" stroke-width="1.8" stroke-linecap="round"><path d="M2 8c6 0 6 8 12 8h8M2 12c6 0 6 4 12 4M2 16c6 0 6-8 12-8h8"/><circle cx="22" cy="8" r="1" fill="#4fd3ff"/><circle cx="22" cy="16" r="1" fill="#4fd3ff"/></svg>',
+  g5:'<svg viewBox="0 0 24 24" fill="none" stroke="#CD4D59" stroke-width="1.8" stroke-linecap="round"><path d="M10 7H5l-.5 4.5A3 3 0 1 1 4 16"/><path d="M20 8a4 4 0 0 0-4-1.5c-2 .5-3 2.5-3 5s1 4.5 3.5 4.5 3.5-1.5 3.5-3.5h-3.5"/></svg>',
+  cv:'<svg viewBox="0 0 24 24" fill="none" stroke="#EBCA7D" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="12" r="2"/><path d="M7 18a3 3 0 0 1 6 0M15 12h2m-2 3h2"/></svg>',
+  net:'<svg viewBox="0 0 24 24" fill="none" stroke="#4fd3ff" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>',
+  data:'<svg viewBox="0 0 24 24" fill="none" stroke="#EBCA7D" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><circle cx="20" cy="7" r="1.4" fill="#EBCA7D"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="#CD4D59" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l3 3M21 3l-3 3"/></svg>'};
+  const C=[
+    {t:'دورة هندسة الاتصالات المتكاملة',c:'all-in',cat:'المسار الشامل',d:'رحلة متكاملة تغطي أساسيات وتطبيقات هندسة الاتصالات من الصفر حتى الاحتراف، مع تدريب عملي وشهادة معتمدة.',i:'tower',f:'wireless',m:'المسار الأكثر طلباً',feat:1,slug:'integrated-communications-engineering-course'},
+    {t:'Wireless Course (Mobile Package) End to End',c:'',cat:'WIRELESS',d:'الشبكات الخلوية من الـ RAN حتى الـ Core بشكل متكامل.',i:'phone',f:'wireless',m:'2G → 5G',slug:'wireless-course_mobile_package-end-to-end'},
+    {t:'دورة الجيل الخامس 5G',cat:'5G NR',d:'معمارية 5G، الـ NR والـ Core وحالات الاستخدام الحديثة.',i:'g5',f:'wireless',m:'تقنيات المستقبل',slug:'5g'},
+    {t:'Optical Fiber Transmission',cat:'FIBER',d:'شبكات النقل والألياف الضوئية وتقنيات GPON و DWDM.',i:'fiber',f:'fiber',m:'Transmission',slug:'optical-fiber'},
+    {t:'Advanced Computer Networks — CCNA',cat:'NETWORKING',d:'التوجيه والتبديل وأساسيات الشبكات بمعايير Cisco.',i:'net',f:'fiber',m:'Cisco CCNA',slug:'ccna-course'},
+    {t:'AI Prompting for Telecom Engineers',cat:'AI',d:'وظّف الذكاء الاصطناعي في مهام هندسة الاتصالات اليومية.',i:'ai',f:'ai',m:'جديد',badge:'جديد',slug:'ai-prompting-for-telecom-towers'},
+    {t:'مسار تحليل البيانات المتكامل',cat:'DATA',d:'من جمع البيانات وتنظيفها إلى التحليل والتصوير المرئي.',i:'data',f:'ai',m:'مسار متكامل',slug:'integrated-data-analysis-pathway'},
+    {t:'دورة الرؤية الحاسوبية Computer Vision',cat:'AI · VISION',d:'أساسيات وتطبيقات الرؤية الحاسوبية والتعلّم العميق.',i:'eye',f:'ai',m:'ذكاء اصطناعي',slug:'computer-vision'},
+    {t:'السيرة الذاتية لمهندس الاتصالات',cat:'CAREER',d:'اصنع سيرة ذاتية احترافية تلفت انتباه شركات الاتصالات.',i:'cv',f:'career',m:'جاهزية وظيفية',slug:'cv-communication-engineer'}];
+  const ring='<svg class="ring" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="60" stroke="rgba(235,202,125,.3)"/><circle cx="150" cy="150" r="100" stroke="rgba(0,160,214,.2)"/><circle cx="150" cy="150" r="140" stroke="rgba(205,77,89,.15)"/></svg>';
+  $('#grid').innerHTML=C.map(k=>`<a class="card rv${k.feat?' feature':''}" data-f="${k.f}" href="https://my-communication.com/courses${k.slug==='computer-vision'?'':'/'+k.slug}" target="_blank" rel="noopener">
+    ${k.feat?ring:''}${k.badge?`<span class="badge">${k.badge}</span>`:''}
+    <div class="ic">${I[k.i]}</div><div class="cat en">${k.cat}</div><h3>${k.t}</h3><p>${k.d}</p>
+    <div class="meta"><span>${k.m}</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></a>`).join('');
+  $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+  $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.f;$$('.card').forEach(c=>{const show=f==='all'||c.dataset.f===f;c.classList.toggle('hide',!show);c.classList.toggle('feature',show&&f==='all'&&c===$('.card'));if(show){c.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')))}})});
+})();
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  const n=el.querySelector('[data-count]');if(n){const to=+n.dataset.count,t0=performance.now(),dur=RM?0:2000;
+    (function f(t){const p=Math.min(1,(t-t0)/(dur||1)),v=Math.round(to*(1-Math.pow(1-p,4)));n.textContent='+'+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+
+/* path rail */
+(()=>{const st=$('#steps'),fill=$('#railFill'),steps=$$('.step');
+  function upd(){const r=st.getBoundingClientRect(),mid=innerHeight*.6;const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));fill.style.height=p*100+'%';
+    steps.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top<mid))}
+  addEventListener('scroll',upd,{passive:true});upd()})();
+
+/* radar */
+(()=>{const c=[280,280];const N=[
+  {n:'عمّان',x:280,y:280,hq:1},{n:'السعودية',x:330,y:400},{n:'سوريا',x:300,y:150},{n:'اليمن',x:400,y:470},{n:'السودان',x:150,y:440},{n:'ليبيا',x:90,y:250},{n:'مصر',x:170,y:330},{n:'العراق',x:430,y:200},{n:'الخليج',x:480,y:330}];
+  let L='',G='';N.forEach(p=>{if(!p.hq)L+=`<path class="flow" d="M280 280 Q ${(280+p.x)/2+(p.y-280)*.25} ${(280+p.y)/2-(p.x-280)*.25} ${p.x} ${p.y}" stroke="${p.n==='السعودية'?'#EBCA7D':'#00A0D6'}" stroke-opacity=".55" fill="none" stroke-width="1.5"/>`;
+    const col=p.hq?'#EBCA7D':'#4fd3ff';G+=`<g class="node"><circle class="p" cx="${p.x}" cy="${p.y}" r="${p.hq?9:5}" fill="${col}" style="animation-delay:${Math.random()*2}s"/><circle cx="${p.x}" cy="${p.y}" r="${p.hq?9:5}" fill="${col}"/>
+    <text x="${p.x}" y="${p.y-(p.hq?20:14)}" text-anchor="middle" ${p.hq?'style="fill:#EBCA7D;font-size:19px;font-weight:900"':''}>${p.n}</text></g>`});
+  $('#links').innerHTML=L;$('#nodes').innerHTML=G})();
+
+/* CTA waves */
+(()=>{const c=$('#waves'),x=c.getContext('2d'),D=devicePixelRatio||1;let W,H;function fit(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}fit();addEventListener('resize',fit);
+  const cols=['rgba(235,202,125,.35)','rgba(0,160,214,.3)','rgba(205,77,89,.22)'];
+  (function f(t){t/=1000;x.clearRect(0,0,W,H);cols.forEach((col,k)=>{x.strokeStyle=col;x.lineWidth=1.5;for(let j=0;j<4;j++){x.beginPath();
+    for(let i=0;i<=W;i+=6){const y=H*.72+Math.sin(i*.006+t*(.6+k*.2)+j*.5+k)*(30+j*12)+Math.sin(i*.013-t)*10;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}});if(!RM)requestAnimationFrame(f)})(0)})();
+
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
